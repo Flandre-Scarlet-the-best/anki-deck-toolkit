@@ -112,7 +112,7 @@ jobs:
       - name: Установить Python для тестов воркера Resemble
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version: '3.15.2'
+          python-version: '3.15.3'
 
       - name: Установить coverage.py
         env:
@@ -230,7 +230,7 @@ jobs:
       - name: Запустить анализ SonarQube Cloud
         id: sonar
         if: ${{ success() && steps.python_coverage.outcome == 'success' && steps.coverage.outcome == 'success' && steps.lcov.outcome == 'success' && steps.ci_gate.outcome == 'success' }}
-        uses: SonarSource/sonarqube-scan-action@59202af334b4ba7b5db01b701b8e79f8b3bef0f4 # v8.5.0
+        uses: SonarSource/sonarqube-scan-action@70bad232163b09d998ea0707ee80c0ec80798c16 # v8.5.1
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
 
